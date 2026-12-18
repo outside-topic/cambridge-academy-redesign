@@ -480,3 +480,53 @@ PASSWORD TOGGLES
 
 
 
+
+/* =====================================
+   ACCREDITATION PATHWAY SWITCHER
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const tabs = document.querySelectorAll("[data-process-tab]");
+
+    const panels = {
+        institutional: document.getElementById("institutionalPanel"),
+        course: document.getElementById("coursePanel")
+    };
+
+    tabs.forEach(function (tab) {
+
+        tab.addEventListener("click", function () {
+
+            const selectedPath = this.dataset.processTab;
+
+            // Update active tabs
+            tabs.forEach(function (item) {
+
+                const isActive = item === tab;
+
+                item.classList.toggle("active", isActive);
+                item.setAttribute("aria-selected", isActive);
+
+            });
+
+            // Switch content panels
+            Object.keys(panels).forEach(function (key) {
+
+                const isActive = key === selectedPath;
+
+                panels[key].hidden = !isActive;
+                panels[key].classList.toggle("active", isActive);
+
+            });
+
+        });
+
+    });
+
+});
+
+
+
+
+

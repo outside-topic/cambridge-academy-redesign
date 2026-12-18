@@ -14,8 +14,8 @@
   --g600: rgba(0, 0, 0, .58);
   --g700: rgba(0, 0, 0, .72);
   --g800: rgba(0, 0, 0, .85);
-  --fh: "Roboto", sans-serif;
-  --fb: "Roboto", sans-serif;
+  --fh: "Outfit", sans-serif;
+  --fb: "Outfit", sans-serif;
   --sh-sm: 0 1px 3px rgba(0, 0, 0, .05);
   --sh-md: 0 4px 24px rgba(0, 0, 0, .07);
   --sh-lg: 0 12px 48px rgba(0, 0, 0, .1);
@@ -49,12 +49,14 @@ html {
 }
 
 body {
-  font-family: var(--fb);
+
   font-size: 16px;
   line-height: 1.7;
   color: var(--g700);
   background: var(--white);
   overflow-x: hidden;
+  font-family: "Roboto Condensed", sans-serif;
+  
 }
 
 img {
@@ -1561,7 +1563,7 @@ CTA
 FOOTER
 =====================================*/
 .custombc {
-
+  background: var(--white);
   padding: 20px;
   width: 300px;
 }
@@ -4709,7 +4711,6 @@ CERTIFICATION STEPS
 
 .step-body {
   padding: 0 8px;
-  width: 1005;
 }
 
 .step-title {
@@ -4718,20 +4719,6 @@ CERTIFICATION STEPS
   color: var(--primary);
   margin-bottom: 12px;
   line-height: 1.3;
-}
-.step-title2 {
-  font-family: var(--fh);
-  font-size: 18px !important;
-  color: var(--primary);
-  margin-bottom: 12px;
-  opacity: 0;
-  transition: all normal 0.4s !important;
-  line-height: 1.3;
-  width: 230px;
-}
-
-.step-card:hover .step-title2{
-    opacity: 1;
 }
 
 
@@ -5628,202 +5615,951 @@ MEMBERSHIP BENEFITS
 }
 
 
-/*=====================================
-MEMBERSHIP PROCESS
-=====================================*/
 
+/* =====================================
+   MEMBERSHIP PROCESS SECTION
+===================================== */
+
+.process-section {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0 110px;
+    background: #ffffff;
+}
+
+/* Section Decorative Elements */
+
+.process-deco-1 {
+    position: absolute;
+    top: 20px;
+    right: -100px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(var(--accent-rgb), 0.025);
+    pointer-events: none;
+}
 
 .process-deco-2 {
-  position: absolute;
-  bottom: -80px;
-  left: -50px;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: rgba(var(--accent-rgb), 0.02);
-  pointer-events: none;
+    position: absolute;
+    bottom: -80px;
+    left: -100px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(var(--accent-rgb), 0.025);
+    pointer-events: none;
 }
+
+/* Section Heading */
+
+.process-header {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 75px;
+}
+
+.process-header .section-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 18px;
+}
+
+.process-header .section-tag span {
+    display: inline-block;
+    width: 25px;
+    height: 2px;
+    background: var(--accent);
+}
+
+.process-header .section-heading {
+    font-family: var(--fh);
+    font-size: clamp(30px, 3.2vw, 42px);
+    font-weight: 500;
+    color: var(--primary);
+    line-height: 1.2;
+    margin: 0;
+}
+
+/* Process Timeline */
 
 .process-timeline {
-  position: relative;
+    position: relative;
+    z-index: 2;
 }
 
+/* Horizontal Connector */
+
 .process-connector-track {
-  position: absolute;
-  top: 70px;
-  left: 12%;
-  right: 12%;
-  height: 0;
-  z-index: 0;
-  pointer-events: none;
+    position: absolute;
+    top: 71px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        rgba(var(--accent-rgb), 0.8) 0%,
+        rgba(var(--accent-rgb), 0.8) 35%,
+        rgba(var(--primary-rgb), 0.9) 65%,
+        rgba(var(--primary-rgb), 0.9) 100%
+    );
+    z-index: 0;
+    pointer-events: none;
 }
 
 .process-connector-fill {
-  width: 0%;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--primary));
-  border-radius: 2px;
-  transition: width 1.6s var(--ease-out);
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--primary)
+    );
+    border-radius: 5px;
+    transition: width 1.6s var(--ease-out);
 }
 
 .process-connector-fill.animated {
-  width: 100%;
+    width: 100%;
 }
+
+/* Process Card */
 
 .process-card {
-  text-align: center;
-  position: relative;
-  z-index: 1;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    height: 100%;
 }
 
+/* Step Number */
+
 .process-node {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 24px;
-  position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 44px;
 }
 
 .process-num {
-  font-family: var(--fh);
-  font-size: 16px;
-  color: var(--primary);
-  position: relative;
-  z-index: 2;
-  width: 48px;
-  height: 48px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--white);
-  border: 2px solid var(--g100);
-  border-radius: 50%;
-  transition: all var(--tr);
+    position: relative;
+    z-index: 2;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--fh);
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.35s ease;
+}
+
+/* Outer Ring */
+
+.process-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 62px;
+    height: 62px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px dashed rgba(var(--accent-rgb), 0.35);
+    pointer-events: none;
+    transition: all 0.35s ease;
 }
 
 .process-card:hover .process-num {
-  border-color: var(--accent);
-  color: var(--accent);
-  box-shadow: 0 0 0 5px rgba(var(--accent-rgb), 0.1);
-}
-
-.process-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  border: 1px dashed var(--g100);
-  pointer-events: none;
-  transition: all var(--tr);
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 0 0 5px rgba(var(--accent-rgb), 0.08);
 }
 
 .process-card:hover .process-ring {
-  border-color: rgba(var(--accent-rgb), 0.25);
-  width: 74px;
-  height: 74px;
+    width: 72px;
+    height: 72px;
 }
 
+/* Step 03 - Navy */
+
+.process-card:nth-child(3) .process-num {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.process-card:nth-child(3) .process-ring {
+    border-color: rgba(var(--primary-rgb), 0.25);
+}
+
+.process-card:nth-child(3):hover .process-num {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+/* Step 04 - Final */
+
 .process-node--final .process-num {
-  background: linear-gradient(135deg, var(--primary), rgba(var(--primary-rgb), 0.85));
-  border-color: transparent;
-  color: var(--white);
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #ffffff;
 }
 
 .process-node--final .process-ring {
-  border-style: solid;
-  border-color: rgba(var(--accent-rgb), 0.12);
-  animation: finalPulse 3s ease-in-out infinite;
-}
-
-@keyframes finalPulse {
-
-  0%,
-  100% {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0.5;
-  }
-
-  50% {
-    transform: translate(-50%, -50%) scale(1.14);
-    opacity: 1;
-  }
+    border: 1px dashed rgba(var(--primary-rgb), 0.35);
+    animation: finalPulse 3s ease-in-out infinite;
 }
 
 .process-card--final:hover .process-num {
-  box-shadow: 0 0 0 5px rgba(var(--primary-rgb), 0.12);
-  border-color: transparent;
-  color: var(--white);
+    background: var(--primary);
+    color: #ffffff;
 }
 
-.process-card--final:hover .process-ring {
-  animation: none;
-  border-color: rgba(var(--accent-rgb), 0.2);
-  width: 74px;
-  height: 74px;
+@keyframes finalPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.12);
+        opacity: 1;
+    }
 }
+
+/* Process Icons */
 
 .process-icon-wrap {
-  width: 72px;
-  height: 72px;
-  background: var(--g50);
-  border-radius: var(--r-lg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 22px;
-  transition: all var(--tr);
+    width: 66px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 16px;
+    background: #f6f7f8;
+    transition: all 0.35s ease;
 }
 
 .process-icon-wrap i {
-  font-size: 28px;
-  color: var(--primary);
-  transition: all var(--tr);
+    font-size: 26px;
+    color: var(--primary);
+    transition: all 0.35s ease;
 }
 
 .process-card:hover .process-icon-wrap {
-  background: linear-gradient(135deg, var(--primary), rgba(var(--primary-rgb), 0.85));
-  transform: scale(1.06) rotate(-3deg);
-  box-shadow: var(--sh-md);
+    background: var(--primary);
+    transform: translateY(-5px);
 }
 
 .process-card:hover .process-icon-wrap i {
-  color: var(--white);
+    color: #ffffff;
 }
 
+/* Final Icon */
+
 .process-icon-wrap--final {
-  background: rgba(var(--accent-rgb), 0.08);
+    background: rgba(var(--accent-rgb), 0.09);
 }
 
 .process-icon-wrap--final i {
-  color: var(--accent);
+    color: var(--accent);
 }
 
 .process-card--final:hover .process-icon-wrap {
-  background: var(--accent);
+    background: var(--accent);
 }
 
 .process-card--final:hover .process-icon-wrap i {
-  color: var(--white);
+    color: #ffffff;
 }
+
+/* Titles */
 
 .process-title {
-  font-family: var(--fh);
-  font-size: 19px;
-  color: var(--primary);
-  margin-bottom: 12px;
-  line-height: 1.3;
+    font-family: var(--fh);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--primary);
+    margin-bottom: 12px;
 }
 
+/* Description */
+
 .process-desc {
-  font-size: 14px;
-  color: var(--g500);
-  line-height: 1.75;
-  margin: 0;
-  padding: 0 8px;
+    max-width: 260px;
+    margin: 0 auto;
+    padding: 0 5px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #555b63;
 }
+
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 991.98px) {
+
+    .process-section {
+        padding: 80px 0;
+    }
+
+    .process-header {
+        margin-bottom: 65px;
+    }
+
+    .process-connector-track {
+        display: none;
+    }
+
+    .process-node {
+        margin-bottom: 30px;
+    }
+
+    .process-card {
+        padding: 15px 10px;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 575.98px) {
+
+    .process-section {
+        padding: 65px 0 75px;
+    }
+
+    .process-header {
+        margin-bottom: 35px;
+    }
+
+    .process-header .section-tag {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .process-header .section-heading {
+        font-size: 29px;
+    }
+
+    .process-card {
+        padding: 15px 5px;
+    }
+
+    .process-node {
+        margin-bottom: 32px;
+    }
+
+    .process-icon-wrap {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 16px;
+    }
+
+    .process-icon-wrap i {
+        font-size: 24px;
+    }
+
+    .process-title {
+        font-size: 17px;
+    }
+
+    .process-desc {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+}
+
+
+/* =====================================
+   SMALL MOBILE - 350PX
+===================================== */
+
+@media (max-width: 375px) {
+
+    .process-header .section-heading {
+        font-size: 25px;
+    }
+
+    .process-header .section-tag span {
+        width: 18px;
+    }
+
+    .process-card {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+}
+
+
+
+/* =====================================
+   ACCREDITATION PATHWAY TABS
+===================================== */
+
+.process-tabs {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: #f8f9fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 50px;
+    box-shadow: 0 4px 18px rgba(12, 20, 58, 0.04);
+}
+
+.process-tab {
+    min-height: 46px;
+    padding: 0 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    border-radius: 50px;
+    background: transparent;
+    color: #424750;
+    font-family: var(--fb);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.process-tab i {
+    font-size: 17px;
+    color: #78808b;
+    transition: all 0.3s ease;
+}
+
+/* Active Tab */
+
+.process-tab.active {
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        rgba(var(--primary-rgb), 0.88)
+    );
+    color: #ffffff;
+    box-shadow: 0 5px 14px rgba(var(--primary-rgb), 0.18);
+}
+
+.process-tab.active i {
+    color: var(--accent);
+}
+
+.process-tab:not(.active):hover {
+    background: #ffffff;
+    color: var(--primary);
+}
+
+/* Tab Hint */
+
+.process-tab-hint {
+    margin: 20px 0 65px;
+    text-align: center;
+    color: #7b818a;
+    font-size: 13px;
+}
+
+.process-tab-hint i {
+    margin-right: 7px;
+    font-size: 13px;
+}
+
+/* Pathway Panels */
+
+.process-panel {
+    animation: processPanelFade 0.45s ease both;
+}
+
+.process-panel[hidden] {
+    display: none !important;
+}
+
+@keyframes processPanelFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   IMPROVED RESPONSIVE - PROCESS SECTION
+===================================== */
+
+/* Tablet Landscape */
+
+@media (max-width: 1199.98px) {
+
+    .process-connector-track {
+        left: 12.5%;
+        right: 12.5%;
+    }
+
+    .process-desc {
+        max-width: 230px;
+    }
+
+}
+
+
+/* =====================================
+   TABLET - 768px to 991px
+===================================== */
+
+@media (max-width: 991.98px) {
+
+    .process-section {
+        padding: 75px 0 85px;
+    }
+
+    .process-header {
+        margin-bottom: 35px;
+    }
+
+    .process-header .section-heading {
+        font-size: 36px;
+    }
+
+    .process-tabs {
+        margin-top: 0;
+    }
+
+    .process-tab-hint {
+        margin-bottom: 45px;
+    }
+
+    /* 2x2 Grid */
+
+    .process-panel .row {
+        row-gap: 35px !important;
+    }
+
+    .process-connector-track {
+        display: none;
+    }
+
+    .process-card {
+        padding: 15px 15px 20px;
+        height: 100%;
+    }
+
+    .process-node {
+        margin-bottom: 28px;
+    }
+
+    .process-icon-wrap {
+        width: 64px;
+        height: 64px;
+        margin-bottom: 17px;
+    }
+
+    .process-title {
+        font-size: 18px;
+    }
+
+    .process-desc {
+        max-width: 280px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE - 576px to 767px
+===================================== */
+
+@media (max-width: 767.98px) {
+
+    .process-section {
+        padding: 65px 0 70px;
+    }
+
+    .process-header {
+        margin-bottom: 30px;
+    }
+
+    .process-header .section-tag {
+        font-size: 10px;
+        letter-spacing: 1.7px;
+        gap: 9px;
+        margin-bottom: 14px;
+    }
+
+    .process-header .section-tag span {
+        width: 20px;
+    }
+
+    .process-header .section-heading {
+        font-size: 30px;
+        line-height: 1.25;
+    }
+
+    /* Toggle Buttons */
+
+    .process-tabs {
+        width: min(100%, 480px);
+        padding: 4px;
+        gap: 3px;
+        border-radius: 15px;
+    }
+
+    .process-tab {
+        flex: 1;
+        min-width: 0;
+        min-height: 48px;
+        padding: 8px 7px;
+        gap: 6px;
+        font-size: 12px;
+        white-space: normal;
+        text-align: center;
+        line-height: 1.3;
+        border-radius: 11px;
+    }
+
+    .process-tab i {
+        font-size: 15px;
+        flex-shrink: 0;
+    }
+
+    .process-tab-hint {
+        margin: 17px 0 35px;
+        font-size: 12px;
+    }
+
+    /* Process Cards */
+
+    .process-panel .row {
+        --bs-gutter-x: 12px;
+        --bs-gutter-y: 25px;
+    }
+
+    .process-card {
+        padding: 12px 7px 15px;
+    }
+
+    .process-node {
+        margin-bottom: 27px;
+    }
+
+    .process-num {
+        width: 43px;
+        height: 43px;
+        font-size: 14px;
+    }
+
+    .process-ring {
+        width: 56px;
+        height: 56px;
+    }
+
+    .process-card:hover .process-ring {
+        width: 64px;
+        height: 64px;
+    }
+
+    .process-icon-wrap {
+        width: 58px;
+        height: 58px;
+        border-radius: 13px;
+        margin-bottom: 15px;
+    }
+
+    .process-icon-wrap i {
+        font-size: 23px;
+    }
+
+    .process-title {
+        font-size: 16px;
+        line-height: 1.4;
+        margin-bottom: 8px;
+    }
+
+    .process-desc {
+        font-size: 12px;
+        line-height: 1.7;
+        padding: 0 2px;
+    }
+
+}
+
+
+/* =====================================
+   SMALL MOBILE - 430px
+===================================== */
+
+@media (max-width: 430px) {
+
+    .process-section {
+        padding: 55px 0 60px;
+    }
+
+    .process-header .section-heading {
+        font-size: 27px;
+    }
+
+    .process-tabs {
+        width: 100%;
+    }
+
+    .process-tab {
+        font-size: 11px;
+        padding: 8px 4px;
+    }
+
+    .process-tab i {
+        font-size: 14px;
+    }
+
+    .process-panel .row {
+        --bs-gutter-x: 8px;
+        --bs-gutter-y: 22px;
+    }
+
+    .process-card {
+        padding: 10px 4px 12px;
+    }
+
+    .process-title {
+        font-size: 15px;
+    }
+
+    .process-desc {
+        font-size: 11.5px;
+        line-height: 1.65;
+    }
+
+}
+
+
+/* =====================================
+   EXTRA SMALL MOBILE - 375px
+===================================== */
+
+@media (max-width: 375px) {
+
+    .process-header .section-heading {
+        font-size: 25px;
+    }
+
+    .process-header .section-tag {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+    }
+
+    .process-tab {
+        font-size: 10px;
+        gap: 4px;
+    }
+
+    .process-tab-hint {
+        font-size: 11px;
+    }
+
+    .process-panel .row {
+        --bs-gutter-x: 6px;
+        --bs-gutter-y: 18px;
+    }
+
+    .process-num {
+        width: 40px;
+        height: 40px;
+        font-size: 13px;
+    }
+
+    .process-ring {
+        width: 52px;
+        height: 52px;
+    }
+
+    .process-icon-wrap {
+        width: 53px;
+        height: 53px;
+    }
+
+    .process-icon-wrap i {
+        font-size: 21px;
+    }
+
+    .process-title {
+        font-size: 14px;
+    }
+
+    .process-desc {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =====================================
+   PERFECT FIT - 350px
+===================================== */
+
+@media (max-width: 350px) {
+
+    .process-section {
+        padding: 45px 0 50px;
+    }
+
+    .process-section > .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .process-header .section-heading {
+        font-size: 23px;
+    }
+
+    .process-header .section-tag {
+        font-size: 8px;
+        gap: 7px;
+    }
+
+    .process-header .section-tag span {
+        width: 15px;
+    }
+
+    .process-tabs {
+        padding: 3px;
+        gap: 2px;
+    }
+
+    .process-tab {
+        min-height: 44px;
+        padding: 6px 3px;
+        font-size: 9px;
+        gap: 3px;
+    }
+
+    .process-tab i {
+        font-size: 12px;
+    }
+
+    .process-tab-hint {
+        margin: 14px 0 25px;
+        font-size: 10px;
+    }
+
+    .process-panel .row {
+        --bs-gutter-x: 4px;
+        --bs-gutter-y: 16px;
+    }
+
+    .process-card {
+        padding: 8px 2px 10px;
+    }
+
+    .process-node {
+        margin-bottom: 23px;
+    }
+
+    .process-num {
+        width: 37px;
+        height: 37px;
+        font-size: 12px;
+    }
+
+    .process-ring {
+        width: 48px;
+        height: 48px;
+    }
+
+    .process-icon-wrap {
+        width: 48px;
+        height: 48px;
+        border-radius: 11px;
+        margin-bottom: 12px;
+    }
+
+    .process-icon-wrap i {
+        font-size: 19px;
+    }
+
+    .process-title {
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+
+    .process-desc {
+        font-size: 10px;
+        line-height: 1.6;
+        padding: 0;
+    }
+
+}
+
+
+/* =====================================
+   TOUCH DEVICE OPTIMIZATION
+===================================== */
+
+@media (hover: none) {
+
+    .process-card:hover .process-num {
+        background: #ffffff;
+        color: var(--accent);
+        box-shadow: none;
+    }
+
+    .process-card:hover .process-icon-wrap {
+        background: #f6f7f8;
+        transform: none;
+    }
+
+    .process-card:hover .process-icon-wrap i {
+        color: var(--primary);
+    }
+
+    .process-card--final:hover .process-icon-wrap {
+        background: rgba(var(--accent-rgb), 0.09);
+    }
+
+    .process-card--final:hover .process-icon-wrap i {
+        color: var(--accent);
+    }
+
+    .process-tab {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+}
+
+
 
 /*=====================================
 FAQ
@@ -6432,15 +7168,15 @@ TABLE OF CONTENTS
 }
 
 .pp-toc-body {
-  /*position: sticky;*/
-  /*top: 200px;*/
+  position: sticky;
+  top: 200px;
   background: var(--white);
   border-radius: var(--r-lg);
   border: 1px solid var(--g100);
   box-shadow: var(--sh-sm);
   padding: 28px 20px;
   overflow: hidden;
-  
+  max-height: 100vh;
   transition: max-height 0.4s var(--ease-out), opacity 0.3s ease;
 }
 
@@ -6503,7 +7239,8 @@ TABLE OF CONTENTS
   transition: all var(--tr-f);
   position: relative;
   overflow: hidden;
-
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .pp-toc-num {
@@ -7285,9 +8022,6 @@ PAGE ENTRANCE ANIMATIONS
 
 
 
-
-
-
 /* ========== Registration start ========== */
 
 .login-switch-text {
@@ -7334,143 +8068,5 @@ PAGE ENTRANCE ANIMATIONS
 
 /* ========== Registration end ========== */
 
-.contact-hero-tag{
-    color: #ffffff;
-}
 
 
-
-
-
-
-
-/* =====================================
-   CUSTOM SEARCH SECTION
-===================================== */
-
-.custom-search-section {
-    padding: 40px 0;
-    background: var(--white);
-}
-
-.custom-search-box {
-    width: 100%;
-    min-height: 64px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 7px 8px 7px 24px;
-    border: 1px solid var(--g200);
-    border-radius: 50px;
-    background: var(--white);
-    box-shadow: var(--sh-md);
-    transition: all var(--tr);
-}
-
-.custom-search-box:focus-within {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.08);
-}
-
-.search-icon {
-    font-size: 20px;
-    color: var(--accent);
-    flex-shrink: 0;
-}
-
-.custom-search-input {
-    flex: 1;
-    min-width: 0;
-    height: 46px;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--primary);
-    font-family: var(--fb);
-    font-size: 15px;
-}
-
-.custom-search-input::placeholder {
-    color: var(--g500);
-}
-
-.custom-search-btn {
-    min-height: 48px;
-    padding: 0 28px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border: none;
-    border-radius: 50px;
-    background: var(--accent);
-    color: var(--white);
-    font-family: var(--fb);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all var(--tr);
-    flex-shrink: 0;
-}
-
-.custom-search-btn:hover {
-    background: var(--primary);
-}
-
-.custom-search-btn i {
-    font-size: 14px;
-    transition: transform var(--tr);
-}
-
-.custom-search-btn:hover i {
-    transform: translateX(4px);
-}
-
-
-/* =====================================
-   MOBILE RESPONSIVE
-===================================== */
-
-@media (max-width: 575.98px) {
-
-    .custom-search-section {
-        padding: 25px 0;
-    }
-
-    .custom-search-box {
-        min-height: 56px;
-        padding: 5px 5px 5px 16px;
-        gap: 9px;
-    }
-
-    .search-icon {
-        font-size: 17px;
-    }
-
-    .custom-search-input {
-        font-size: 13px;
-        height: 42px;
-    }
-
-    .custom-search-btn {
-        min-height: 42px;
-        padding: 0 17px;
-        font-size: 12px;
-        gap: 6px;
-    }
-
-}
-
-@media (max-width: 350px) {
-
-    .custom-search-box {
-        padding-left: 12px;
-        gap: 6px;
-    }
-
-    .custom-search-btn {
-        padding: 0 13px;
-        font-size: 11px;
-    }
-
-}
