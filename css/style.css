@@ -7337,3 +7337,140 @@ PAGE ENTRANCE ANIMATIONS
 .contact-hero-tag{
     color: #ffffff;
 }
+
+
+
+
+
+
+
+/* =====================================
+   CUSTOM SEARCH SECTION
+===================================== */
+
+.custom-search-section {
+    padding: 40px 0;
+    background: var(--white);
+}
+
+.custom-search-box {
+    width: 100%;
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 7px 8px 7px 24px;
+    border: 1px solid var(--g200);
+    border-radius: 50px;
+    background: var(--white);
+    box-shadow: var(--sh-md);
+    transition: all var(--tr);
+}
+
+.custom-search-box:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.08);
+}
+
+.search-icon {
+    font-size: 20px;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.custom-search-input {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--primary);
+    font-family: var(--fb);
+    font-size: 15px;
+}
+
+.custom-search-input::placeholder {
+    color: var(--g500);
+}
+
+.custom-search-btn {
+    min-height: 48px;
+    padding: 0 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    border-radius: 50px;
+    background: var(--accent);
+    color: var(--white);
+    font-family: var(--fb);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--tr);
+    flex-shrink: 0;
+}
+
+.custom-search-btn:hover {
+    background: var(--primary);
+}
+
+.custom-search-btn i {
+    font-size: 14px;
+    transition: transform var(--tr);
+}
+
+.custom-search-btn:hover i {
+    transform: translateX(4px);
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 575.98px) {
+
+    .custom-search-section {
+        padding: 25px 0;
+    }
+
+    .custom-search-box {
+        min-height: 56px;
+        padding: 5px 5px 5px 16px;
+        gap: 9px;
+    }
+
+    .search-icon {
+        font-size: 17px;
+    }
+
+    .custom-search-input {
+        font-size: 13px;
+        height: 42px;
+    }
+
+    .custom-search-btn {
+        min-height: 42px;
+        padding: 0 17px;
+        font-size: 12px;
+        gap: 6px;
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .custom-search-box {
+        padding-left: 12px;
+        gap: 6px;
+    }
+
+    .custom-search-btn {
+        padding: 0 13px;
+        font-size: 11px;
+    }
+
+}
